@@ -220,7 +220,7 @@
 
   <p class="tip">
     「快速生成」：用内置节点，秒出结果<br>
-    「联网拉取最新节点」：从 MirrorHub 获取当前可用节点<br>
+    「联网拉取最新节点」：节点由 <a href="https://mirrorhub-feedback.netlify.app" style="color:#58a6ff">MirrorHub</a> 提供<br>
     支持 raw、github.com、release 等链接
   </p>
 
@@ -374,14 +374,14 @@
     }
 
     function normalizeNode(item) {
-      var url = item.url || item.base || item.endpoint || item.host || item.address || "";
+      var url = item.url || item.base || item.endpoint || item.host || item.address || item.domain || "";
       if (!url) return null;
       if (url.indexOf("http") !== 0) url = "https://" + url;
       if (url.slice(-1) !== "/") url += "/";
 
       var name = item.name || item.title || item.label || url.replace(/^https?:\/\//, "").replace(/\/$/, "");
-      var latency = item.avg_latency_ms || item.latency || item.delay || "";
-      var speed = item.bandwidth || item.speed || "";
+      var latency = item.avg_latency_ms || item.latency_ms || item.latency || item.delay || "";
+      var speed = item.bandwidth || item.speed || (item.bandwidth_mbps ? item.bandwidth_mbps + "Mbps" : "");
 
       // 过滤明显不支持 raw 的
       var caps = item.capabilities || item.caps || [];
